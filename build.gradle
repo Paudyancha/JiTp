@@ -16,8 +16,8 @@ if (buildTypeEnv == "pr") {
     buildType = 'pr'
 } else if (buildTypeEnv == "hotfix") {
     buildType = 'hotfix'
-} else if (buildTypeEnv == "snapshot") {
-    buildType = 'snapshot'
+} else if (buildTypeEnv == "build") {
+    buildType = 'build'
 } else if (buildTypeEnv == "release") {
     buildType = null
     buildNumber = null
