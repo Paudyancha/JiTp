@@ -17,7 +17,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BUILD_TYPE: snapshot
+      BUILD_TYPE: build
       VERSION_TYPE: beta
     steps:
       - name: checkout
