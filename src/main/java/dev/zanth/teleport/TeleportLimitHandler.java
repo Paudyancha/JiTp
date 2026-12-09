@@ -36,13 +36,13 @@ public final class TeleportLimitHandler {
             return;
         }
 
-        // 若不具备权限则禁止使用
+        // 若不具备权限则禁止使用 TODO
         if (source.isPlayer()) {
             ServerPlayer player = source.getPlayerOrException();
             ServerLevel overworld = player.server.overworld();
             PlayerTPData data = overworld.getDataStorage().computeIfAbsent(PlayerTPData.FACTORY, "player_tp_data");
             if (!data.getFlag(player.getUUID())) {
-                source.sendFailure(Component.literal("You do not have permission to use this transmission command!"));
+                source.sendFailure(Component.literal("NO PERMISSION!"));
                 return;
             }
         }
@@ -65,9 +65,7 @@ public final class TeleportLimitHandler {
 
     private static boolean jitp$isBareTeleport(ParseResults<CommandSourceStack> parse) {
         Set<String> arguments = new LinkedHashSet<>();
-        for (CommandContextBuilder<CommandSourceStack> context = parse.getContext();
-             context != null;
-             context = context.getChild()) {
+        for (CommandContextBuilder<CommandSourceStack> context = parse.getContext(); context != null; context = context.getChild()) {
             arguments.addAll(context.getArguments().keySet());
         }
         return arguments.size() == 1

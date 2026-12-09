@@ -13,7 +13,6 @@ import org.slf4j.Logger;
 @Mod(JiTP.MOD_ID)
 public class JiTP {
     public static final String MOD_ID = "jitp";
-    @SuppressWarnings("unused")
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public JiTP(IEventBus modEventBus, ModContainer modContainer) {
