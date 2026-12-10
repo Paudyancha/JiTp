@@ -16,6 +16,8 @@ import net.neoforged.neoforge.event.CommandEvent;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import static dev.zanth.teleport.JiTP.LOGGER;
+
 @EventBusSubscriber(modid = JiTP.MOD_ID)
 public final class TeleportLimitHandler {
 
@@ -26,15 +28,19 @@ public final class TeleportLimitHandler {
 
     @SubscribeEvent
     public static void onCommand(CommandEvent event) throws CommandSyntaxException {
-        if (!TeleportConfig.isTeleportAllowed()) {
+        if (!TeleportConfig.isTeleportAllowed()) {// 总开关没有开直接跳
+            LOGGER.debug("Teleports disabled");
             return;
         }
+        LOGGER.debug("Teleports enabled");
         ParseResults<CommandSourceStack> parse = event.getParseResults();
         CommandSourceStack source = parse.getContext().getSource();
 
         if (source.hasPermission(JITP_RUN_LEVEL)) {
+            LOGGER.debug("JITP run level enabled");
             return;
         }
+        LOGGER.debug("Not Enough permissions");
 
         // 若不具备权限则禁止使用
         if (source.isPlayer()) {
@@ -42,7 +48,7 @@ public final class TeleportLimitHandler {
             ServerLevel overworld = player.server.overworld();
             PlayerTPData data = overworld.getDataStorage().computeIfAbsent(PlayerTPData.FACTORY, "player_tp_data");
             if (!data.getFlag(player.getUUID())) {
-                source.sendFailure(Component.literal("You do not have permission to use this transmission command!"));
+                source.sendFailure(Component.literal("NO PERMISSION!"));
                 return;
             }
         }
@@ -56,8 +62,9 @@ public final class TeleportLimitHandler {
 
         ParseResults<CommandSourceStack> privilegedParse =
             server.getCommands().getDispatcher().parse(raw, privileged);
-        event.setCanceled(true);
+        event.setCanceled(true); // 取消事件
 
+        // 如果不是简单tp就不执行
         if (jitp$isBareTeleport(privilegedParse)) {
             server.getCommands().performPrefixedCommand(privileged, raw);
         }
@@ -65,9 +72,7 @@ public final class TeleportLimitHandler {
 
     private static boolean jitp$isBareTeleport(ParseResults<CommandSourceStack> parse) {
         Set<String> arguments = new LinkedHashSet<>();
-        for (CommandContextBuilder<CommandSourceStack> context = parse.getContext();
-             context != null;
-             context = context.getChild()) {
+        for (CommandContextBuilder<CommandSourceStack> context = parse.getContext(); context != null; context = context.getChild()) {
             arguments.addAll(context.getArguments().keySet());
         }
         return arguments.size() == 1
