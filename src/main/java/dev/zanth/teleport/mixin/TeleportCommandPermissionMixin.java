@@ -15,6 +15,7 @@ import java.util.function.Predicate;
 @Mixin(TeleportCommand.class)
 public abstract class TeleportCommandPermissionMixin {
 
+    // 这里是tp,指向自定义逻辑
     @Redirect(
         method = "register",
         at = @At(
@@ -30,6 +31,7 @@ public abstract class TeleportCommandPermissionMixin {
         return jitp$applyTeleportPermission(builder, requirement);
     }
 
+    // 这里是teleport,指向自定义逻辑
     @Redirect(
         method = "register",
         at = @At(
@@ -49,6 +51,7 @@ public abstract class TeleportCommandPermissionMixin {
     private static ArgumentBuilder<CommandSourceStack, ?> jitp$applyTeleportPermission(
             LiteralArgumentBuilder<CommandSourceStack> builder,
             Predicate<CommandSourceStack> requirement) {
+        //
         return builder.requires(source -> TeleportConfig.isTeleportAllowed() || requirement.test(source));
     }
 }
