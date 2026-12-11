@@ -4,7 +4,6 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - release/**
       - dev/**
     paths:
       - .github/workflows/ci.yml
@@ -17,8 +16,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BUILD_TYPE: build
-      VERSION_TYPE: beta
+      BUILD_TYPE: snapshot
+      VERSION_TYPE: alpha
     steps:
       - name: checkout
         uses: actions/checkout@v4.0.0

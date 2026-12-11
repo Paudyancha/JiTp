@@ -51,7 +51,6 @@ public abstract class TeleportCommandPermissionMixin {
     private static ArgumentBuilder<CommandSourceStack, ?> jitp$applyTeleportPermission(
             LiteralArgumentBuilder<CommandSourceStack> builder,
             Predicate<CommandSourceStack> requirement) {
-        //
         return builder.requires(source -> TeleportConfig.isTeleportAllowed() || requirement.test(source));
     }
 }
