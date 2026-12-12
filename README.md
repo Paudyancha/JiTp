@@ -4,9 +4,6 @@
 
 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
 
-![Modrinth Downloads](https://img.shields.io/modrinth/dt/eiTdyr9r?style=for-the-badge&logo=modrinth&label=Modrinth&color=1BD96A)
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?style=for-the-badge&logo=curseforge&logoColor=white)](https://www.curseforge.com/minecraft/mc-mods/1749629)
-
 ---
 这是一个轻量的mod，允许低权限玩家使用tp命令。
 当然，低权限玩家不能使用TP的所有功能，其只被允许使用一些简单的功能，
@@ -23,5 +20,12 @@ Added a switch in the configuration, which immediately prohibits players from us
 
 --- 
 
-[Modrinth](https://modrinth.com/project/eiTdyr9r)
-[Curseforge](https://www.curseforge.com/minecraft/mc-mods/jitp)
+[![CurseForge downloads](http://cf.way2muchnoise.eu/full_1749629_downloads.svg)](https://www.curseforge.com/minecraft/mc-mods/jitp)
+[![GitHub downloads](https://img.shields.io/github/downloads/Paudyancha/JiTp/total?label=Github%20downloads&logo=github)](https://github.com/Paudyancha/JiTp/releases)
+
+<details>
+  <summary>Modrinth</summary>
+    <a href="https://modrinth.com/mod/eiTdyr9r">
+      <img src="https://img.shields.io/modrinth/dt/eiTdyr9r?color=00AF5C&label=Modrinth%20downloads&logo=modrinth" alt="Modrinth downloads">
+    </a>
+</details>
