@@ -21,56 +21,58 @@ public abstract class TeleportCommandPermissionMixin {
 
     // 这里是tp,指向自定义逻辑
     @Redirect(
-        method = "register",
-        at = @At(
-            value = "INVOKE",
-            ordinal = 0,
-            target = "Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;"
-                     + "requires(Ljava/util/function/Predicate;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
-        )
+    method = "register", at = @At(
+    value = "INVOKE",
+    ordinal = 0,
+    target = "Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;"
+             + "requires(Ljava/util/function/Predicate;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
+    )
     )
     private static ArgumentBuilder<CommandSourceStack, ?> jitp$allowTeleport(
-            LiteralArgumentBuilder<CommandSourceStack> builder,
-            Predicate<CommandSourceStack> requirement) {
+    LiteralArgumentBuilder<CommandSourceStack> builder,
+    Predicate<CommandSourceStack> requirement
+    ) {
         return jitp$applyTeleportPermission(builder, requirement);
     }
 
     // 这里是teleport,指向自定义逻辑
     @Redirect(
-        method = "register",
-        at = @At(
-            value = "INVOKE",
-            ordinal = 1,
-            target = "Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;"
-                     + "requires(Ljava/util/function/Predicate;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
-        )
+    method = "register", at = @At(
+    value = "INVOKE",
+    ordinal = 1,
+    target = "Lcom/mojang/brigadier/builder/LiteralArgumentBuilder;"
+             + "requires(Ljava/util/function/Predicate;)Lcom/mojang/brigadier/builder/ArgumentBuilder;"
+    )
     )
     private static ArgumentBuilder<CommandSourceStack, ?> jitp$allowTp(
-            LiteralArgumentBuilder<CommandSourceStack> builder,
-            Predicate<CommandSourceStack> requirement) {
+    LiteralArgumentBuilder<CommandSourceStack> builder,
+    Predicate<CommandSourceStack> requirement
+    ) {
         return jitp$applyTeleportPermission(builder, requirement);
     }
 
     @Unique
     private static ArgumentBuilder<CommandSourceStack, ?> jitp$applyTeleportPermission(
-            LiteralArgumentBuilder<CommandSourceStack> builder,
-            Predicate<CommandSourceStack> requirement) {
+    LiteralArgumentBuilder<CommandSourceStack> builder,
+    Predicate<CommandSourceStack> requirement
+    ) {
 
         return builder.requires(source -> {
-                boolean playerHasPermission = false;
-                if (source.isPlayer()) {
-                    ServerPlayer player;
-                    try {
-                        player = source.getPlayerOrException();
-                    } catch (CommandSyntaxException e) {
-                        throw new RuntimeException(e);
-                    }
-                    ServerLevel overworld = player.server.overworld();
-                    PlayerTPData data = overworld.getDataStorage().computeIfAbsent(PlayerTPData.FACTORY, "player_tp_data");
-                    playerHasPermission = data.getFlag(player.getUUID()) && TeleportConfig.isTeleportAllowed();
+            boolean playerHasPermission = false;
+            if (source.isPlayer()) {
+                ServerPlayer player;
+                try {
+                    player = source.getPlayerOrException();
+                } catch (CommandSyntaxException e) {
+                    throw new RuntimeException(e);
                 }
-                return playerHasPermission || requirement.test(source);
+                ServerLevel overworld = player.server.overworld();
+                PlayerTPData data = overworld
+                .getDataStorage()
+                .computeIfAbsent(PlayerTPData.FACTORY, "player_tp_data");
+                playerHasPermission = data.getFlag(player.getUUID()) && TeleportConfig.isTeleportAllowed();
             }
-        );
+            return playerHasPermission || requirement.test(source);
+        });
     }
 }
