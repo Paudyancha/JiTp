@@ -22,7 +22,7 @@ public class PlayerEnterAsListener {
         UUID uuid = player.getUUID();
         if (!data.hasFlag(uuid)) {
             data.setFlag(uuid, true);
-            JiTP.LOGGER.info("{} logged with JiTP", player.getName());
+            JiTP.LOGGER.info("{} has obtained permission to use tp", player.getName().getString());
         }
     }
 }
